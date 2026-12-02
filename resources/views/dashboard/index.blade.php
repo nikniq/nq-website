@@ -4,6 +4,66 @@
     <h1>{{ __('Hi, :name', ['name' => auth()->user()->name]) }}</h1>
     <p class="sub">{{ __('Your scores and activity from every game on the portal, in one place.') }}</p>
 
+    @if($daily)@include('games._daily', ['daily' => $daily])@endif
+
+    @php($st = $progress['streak'])
+    <section class="progress-panel" aria-labelledby="progress-h">
+        <h2 id="progress-h">{{ __('Your progress') }}</h2>
+        <div class="pg-grid">
+            <div class="pg-tile streak @if($st['current'] > 0) on @endif">
+                <div class="v">🔥 {{ $st['current'] }}</div>
+                <div class="l">{{ trans_choice('{1} day streak|[0,*] day streak', $st['current']) }}</div>
+                <div class="s">@if($st['current'] > 0 && ! $st['today']){{ __('Play today to keep it going!') }}@else{{ __('Best: :n days', ['n' => $st['best']]) }}@endif</div>
+            </div>
+            <div class="pg-tile">
+                <div class="v">{{ $progress['explored'] }}<small> / {{ $progress['totalGames'] }}</small></div>
+                <div class="l">{{ __('Games explored') }}</div>
+                <div class="pg-bar" role="img" aria-label="{{ __(':a of :b games explored', ['a' => $progress['explored'], 'b' => $progress['totalGames']]) }}"><span style="width:{{ $progress['totalGames'] ? round($progress['explored'] / $progress['totalGames'] * 100) : 0 }}%"></span></div>
+            </div>
+            <div class="pg-tile">
+                <div class="v">{{ number_format($progress['daysPlayed']) }}</div>
+                <div class="l">{{ __('Days played') }}</div>
+                <div class="pg-cal" role="img" aria-label="{{ __('Active on :n of the last 28 days', ['n' => $progress['calendar']->where('active', true)->count()]) }}">
+                    @foreach($progress['calendar'] as $d)<i @class(['on' => $d->active]) title="{{ $d->date->translatedFormat('D j M') }}"></i>@endforeach
+                </div>
+            </div>
+        </div>
+        <ul class="pg-badges" aria-label="{{ __('Milestones') }}">
+            @foreach($progress['milestones'] as $m)
+                <li @class(['done' => $m->done])><span aria-hidden="true">{{ $m->icon }}</span> {{ $m->label }}@if($m->done)<span class="sr-only"> ({{ __('achieved') }})</span>@endif</li>
+            @endforeach
+        </ul>
+    </section>
+
+    <section class="skills-panel" aria-labelledby="skills-h">
+        <h2 id="skills-h">{{ __('Your skills profile') }}</h2>
+        <p class="muted">@if($profile['ready']){{ __('Built from the games you play and how well you do. Strongest: :a. Most room to grow: :b.', ['a' => \App\Support\Skills::label($profile['strongest']), 'b' => mb_strtolower(\App\Support\Skills::label($profile['weakest']))]) }}@else{{ __('Play a few different games while signed in and your profile will fill in.') }}@endif</p>
+        <div class="skill-bars">
+            @foreach($profile['skills'] as $key => $sk)
+                <div class="skill-row" @if($key === $profile['weakest'] && $profile['ready']) data-focus @endif>
+                    <span class="sk-name"><span aria-hidden="true">{{ \App\Support\Skills::icon($key) }}</span> {{ \App\Support\Skills::label($key) }}</span>
+                    <span class="sk-track" role="img" aria-label="{{ \App\Support\Skills::label($key) }}: {{ $sk['score'] }} / 100"><span class="sk-fill sk-{{ $key }}" style="width:{{ max(2, $sk['score']) }}%"></span></span>
+                    <span class="sk-val">{{ $sk['score'] }}</span>
+                </div>
+            @endforeach
+        </div>
+        <p class="muted sk-note">{{ __('Just for fun: a guide to what you practise, not a medical or cognitive test.') }}</p>
+    </section>
+
+    @if($recommended->isNotEmpty())
+        <h2>{{ __('Recommended for you') }}</h2>
+        <div class="rec-grid">
+            @foreach($recommended as $r)
+                <a class="rec-card" href="{{ route('games.show', $r['game']) }}">
+                    <span class="rec-art">@if($r['game']->thumbnailUrl())@include('games._picture', ['game' => $r['game'], 'alt' => ''])@else<span class="thumb-fallback">🎮</span>@endif</span>
+                    <strong>{{ $r['game']->name }}</strong>
+                    <span class="rec-why">{{ $r['reason'] }}</span>
+                    <span class="muted rec-skills">{{ __('Trains :skills', ['skills' => mb_strtolower($r['skills'])]) }}</span>
+                </a>
+            @endforeach
+        </div>
+    @endif
+
     @if($summary['games'] === 0)
         <h2 style="margin-top:.4rem">{{ __('Get started') }}</h2>
         <ol class="steps">

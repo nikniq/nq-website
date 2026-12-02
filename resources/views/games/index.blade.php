@@ -112,6 +112,8 @@
         </script>
     @endif
 
+    @if($daily)@include('games._daily', ['daily' => $daily])@endif
+
     <div class="finder">
 
         <nav class="filters" aria-label="{{ __('Filter games') }}">

@@ -31,6 +31,9 @@
                 @if($game->is_dementia)<a class="badge calm" href="{{ route('games.index', ['dementia' => 1]) }}">☺ {{ __('Dementia-friendly') }}</a>@endif
             </div>
             <p class="lead">{{ $game->localDescription() }}</p>
+            @if($gameSkills = \App\Support\Skills::for($game->slug))
+                <p class="game-skills" aria-label="{{ __('Skills this game trains') }}">@foreach(collect($gameSkills)->sortDesc() as $sk => $w)<span class="skill-chip" title="{{ str_repeat('●', $w).str_repeat('○', 3 - $w) }}">{{ \App\Support\Skills::icon($sk) }} {{ \App\Support\Skills::label($sk) }}</span>@endforeach</p>
+            @endif
             @if($game->is_dementia)<p class="muted" style="font-size:.9rem;margin:0">{{ __('Dementia-friendly: calm pace, simple rules, no time pressure.') }}</p>@endif
             <div class="row">
                 @if($game->url)<a class="btn big" href="{{ route('games.play', $game) }}">▶ {{ __('Play now') }}</a>@endif

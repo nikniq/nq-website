@@ -3,8 +3,10 @@
 namespace App\Http\Controllers;
 
 use App\Models\Game;
-use App\Support\GameSearch;
+use App\Models\PlayerToken;
 use App\Services\GameStatsService;
+use App\Services\ProgressService;
+use App\Support\GameSearch;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -63,6 +65,7 @@ class GamesController extends Controller
             'filters' => $filters,
             'genres' => Game::genres(),
             'recent' => ($user && $filters['q'] === '' && ! $activeFiltersAny) ? $this->stats->recentGamesFor($user) : collect(),
+            'daily' => ($filters['q'] === '' && ! $activeFiltersAny) ? app(ProgressService::class)->dailyPick($user) : null,
             'activeFilters' => count(array_filter([$filters['genre'], $filters['featured'], $filters['dementia'], $filters['favourites']])),
         ]);
     }
@@ -91,7 +94,7 @@ class GamesController extends Controller
             'myRank' => $user ? $this->stats->rankFor($game, $user) : null,
             'playerCount' => $game->stats()->count(),
             // Games with their own login never get a NikniQ token; don't promise them scores.
-            'connected' => \App\Models\PlayerToken::where('game_id', $game->id)->exists(),
+            'connected' => PlayerToken::where('game_id', $game->id)->exists(),
         ]);
     }
 

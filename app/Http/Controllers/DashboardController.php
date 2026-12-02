@@ -6,6 +6,7 @@ use App\Models\Game;
 use App\Models\GameEvent;
 use App\Models\PlayerGameStat;
 use App\Services\GameStatsService;
+use App\Services\ProgressService;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
@@ -38,6 +39,10 @@ class DashboardController extends Controller
             'ranks' => $ranks + $gameStats->mapWithKeys(fn ($s) => [$s->game_id => null])->all(),
             'favourites' => $user->favouriteGames()->enabled()->orderBy('name')->get(),
             'activity' => $activity,
+            'progress' => app(ProgressService::class)->for($user),
+            'daily' => app(ProgressService::class)->dailyPick($user),
+            'profile' => app(ProgressService::class)->skillProfile($user),
+            'recommended' => app(ProgressService::class)->recommendations($user),
         ]);
     }
 }
