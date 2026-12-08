@@ -51,6 +51,7 @@ class Skills
         'chinese-chess' => ['strategy' => 3, 'logic' => 3, 'memory' => 1],
         'baccarat' => ['logic' => 1, 'focus' => 1],
         'poker' => ['logic' => 2, 'strategy' => 2, 'memory' => 1],
+        'risk' => ['strategy' => 3, 'logic' => 2, 'focus' => 1],
     ];
 
     /** @return array<string,int> */

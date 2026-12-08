@@ -32,4 +32,5 @@ return [
     'chinese-chess' => ['Da jaque mate al general rival antes de que atrapen al tuyo.', ['El general y los consejeros no salen del palacio; los elefantes no pueden cruzar el río.', 'Los soldados pueden moverse de lado tras cruzar el río.']],
     'baccarat' => ['Apuesta por la mano que crees que quedará más cerca de nueve.', ['Se suman las cartas y solo cuenta la última cifra: 7 + 8 da 5.', 'La Banca gana algo más a menudo que el Jugador; el Empate paga más pero sale poco.']],
     'poker' => ['Forma la mejor mano de cinco cartas: paga una pareja de jotas o mejor.', ['Guarda cualquier pareja y cuatro cartas para color o escalera.', 'No guardes una carta suelta con la pareja; pide tres cartas nuevas.']],
+    'risk' => ['Expándete por el mapa del mundo y sobrevive a tus rivales.', ['Refuerza las fronteras con vecinos fuertes antes de atacar en otro lugar.', 'Conquista regiones enteras cuando puedas: son más fáciles de defender y dan bonificación cada turno.']],
 ];

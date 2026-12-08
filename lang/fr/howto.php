@@ -32,4 +32,5 @@ return [
     'chinese-chess' => ['Matez le général adverse avant que le vôtre ne soit piégé.', ['Le général et les conseillers restent dans le palais ; les éléphants ne traversent pas la rivière.', 'Les soldats peuvent aller sur le côté une fois la rivière franchie.']],
     'baccarat' => ['Misez sur la main qui finira selon vous le plus près de neuf.', ['On additionne les cartes et seul le dernier chiffre compte : 7 + 8 donne 5.', 'La Banque gagne un peu plus souvent que le Joueur ; l\'Égalité paie le plus mais sort rarement.']],
     'poker' => ['Faites la meilleure main de cinq cartes : une paire de valets ou mieux paie.', ['Gardez toute paire, et quatre cartes vers une couleur ou une quinte.', 'Ne gardez pas de carte isolée avec une paire ; tirez trois nouvelles cartes.']],
+    'risk' => ['Étendez-vous sur la carte du monde et survivez à vos rivaux.', ['Renforcez les frontières partagées avec des voisins puissants avant d’attaquer ailleurs.', 'Prenez des régions entières quand c’est possible : elles sont plus faciles à tenir et rapportent à chaque tour.']],
 ];

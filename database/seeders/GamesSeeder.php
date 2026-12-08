@@ -51,6 +51,7 @@ class GamesSeeder extends Seeder
         'chinese-chess' => ['Chinese Chess', 'chinese-chess', 'Board', 'Xiangqi, the classic Chinese chess: cross the river, guard the palace and checkmate the general.'],
         'baccarat' => ['Baccarat', 'baccarat', 'Card', 'The elegant casino card game: bet on Player, Banker or Tie and see whose hand lands closest to nine.'],
         'poker' => ['Poker', 'poker', 'Card', 'Jacks or Better video poker: hold your best cards, draw the rest and chase a royal flush.'],
+        'risk' => ['NQ Risk', 'risk', 'Strategy', 'A turn-based strategy game of territorial conquest: claim territory, manage your forces, make alliances and outthink your rivals.'],
     ];
 
     /** Seeded in an earlier version but with no live site: disabled, not deleted, so any stats survive. */

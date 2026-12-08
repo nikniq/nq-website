@@ -41,6 +41,7 @@ class HowToPlay
         'chinese-chess' => ['Checkmate the enemy general before yours is trapped.', ['The general and advisors must stay inside the palace; the elephants cannot cross the river.', 'Soldiers can move sideways once they have crossed the river.']],
         'baccarat' => ['Bet on the hand you think will finish closest to nine.', ['Card values are added and only the last digit counts, so 7 + 8 makes 5.', 'A Banker bet wins slightly more often than a Player bet; Tie pays most but rarely lands.']],
         'poker' => ['Make the best five-card poker hand: a pair of jacks or better pays.', ['Hold any pair, and keep four cards to a flush or straight.', 'Never keep a kicker with a pair; draw three fresh cards instead.']],
+        'risk' => ['Expand across the world map and outlast your rivals.', ['Reinforce the borders you share with strong neighbours before attacking elsewhere.', 'Take whole regions when you can: they are easier to hold and reward you each turn.']],
     ];
 
     /** @return array{0:string,1:array<int,string>}|null */
