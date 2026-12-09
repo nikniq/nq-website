@@ -5,6 +5,7 @@ use App\Http\Controllers\Admin\PlayerController as AdminPlayerController;
 use App\Http\Controllers\Admin\ReportController;
 use App\Http\Controllers\Admin\SalesController;
 use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\Auth\PasskeyController;
 use App\Http\Controllers\Auth\PasswordResetController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\Auth\SocialLoginController;
@@ -71,6 +72,8 @@ Route::get('/games/{game}/leaderboard', [GamesController::class, 'leaderboard'])
 Route::middleware('guest')->group(function () {
     Route::get('/login', [LoginController::class, 'create'])->name('login');
     Route::post('/login', [LoginController::class, 'store'])->middleware('throttle:10,1');
+    Route::post('/passkeys/login/options', [PasskeyController::class, 'loginOptions'])->middleware('throttle:30,1')->name('passkeys.login.options');
+    Route::post('/passkeys/login', [PasskeyController::class, 'login'])->middleware('throttle:10,1')->name('passkeys.login');
     Route::get('/register', [RegisterController::class, 'create'])->name('register');
     Route::post('/register', [RegisterController::class, 'store'])->middleware('throttle:6,1');
     Route::get('/forgot-password', [PasswordResetController::class, 'request'])->name('password.request');
@@ -93,6 +96,9 @@ Route::middleware('auth')->group(function () {
     Route::get('/register/password', [RegisterController::class, 'password'])->name('register.password');
     Route::put('/register/password', [RegisterController::class, 'storePassword']);
     Route::post('/auth/unlink', [SocialLoginController::class, 'unlink'])->name('social.unlink');
+    Route::post('/passkeys/options', [PasskeyController::class, 'registerOptions'])->middleware('throttle:20,1')->name('passkeys.options');
+    Route::post('/passkeys', [PasskeyController::class, 'register'])->middleware('throttle:10,1')->name('passkeys.store');
+    Route::delete('/passkeys/{passkey}', [PasskeyController::class, 'destroy'])->name('passkeys.destroy');
     Route::post('/logout', [LoginController::class, 'destroy'])->name('logout');
     Route::get('/dashboard', DashboardController::class)->name('dashboard');
     Route::post('/games/{game}/favourite', [FavouriteController::class, 'toggle'])->name('games.favourite');

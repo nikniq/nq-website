@@ -35,7 +35,7 @@ class ProfileController extends Controller
             ->filter(fn ($row) => $row['game'] !== null)
             ->values();
 
-        return view('profile.show', ['user' => $user, 'connected' => $connected]);
+        return view('profile.show', ['user' => $user, 'connected' => $connected, 'passkeys' => $user->passkeys()->latest()->get()]);
     }
 
     public function update(Request $request): RedirectResponse

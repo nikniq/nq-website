@@ -14,6 +14,7 @@ class Audit
         'player_updated' => 'Player edited', 'player_suspended' => 'Player suspended', 'player_restored' => 'Player restored',
         'player_deleted' => 'Player deleted', 'admin_granted' => 'Admin granted', 'admin_revoked' => 'Admin revoked',
         'tokens_revoked' => 'Game sign-ins revoked', 'impersonation_started' => 'Viewed as player', 'impersonation_stopped' => 'Stopped viewing as player',
+        'passkey_added' => 'Passkey added', 'passkey_removed' => 'Passkey removed',
     ];
 
     public static function log(string $action, ?User $subject = null, array $details = [], ?User $actor = null, ?string $label = null): void

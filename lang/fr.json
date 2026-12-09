@@ -455,5 +455,22 @@
     "Strategy": "Stratégie",
     "Reflexes": "Réflexes",
     "Focus": "Concentration",
-    "Spatial sense": "Sens de l’espace"
+    "Spatial sense": "Sens de l’espace",
+    "Add a passkey": "Ajouter une clé d’accès",
+    "Added :date": "Ajoutée le :date",
+    "Last used :when": "Dernière utilisation :when",
+    "Passkey": "Clé d’accès",
+    "Passkey added. You can now sign in with it.": "Clé d’accès ajoutée. Vous pouvez maintenant vous connecter avec.",
+    "Passkey on :device": "Clé d’accès sur :device",
+    "Passkey removed.": "Clé d’accès supprimée.",
+    "Passkeys": "Clés d’accès",
+    "Remove": "Supprimer",
+    "Remove this passkey?": "Supprimer cette clé d’accès ?",
+    "Sign in with a passkey": "Se connecter avec une clé d’accès",
+    "Sign in with your fingerprint, face or device PIN instead of a password. Passkeys are stored on your device or password manager and cannot be phished.": "Connectez-vous avec votre empreinte, votre visage ou le code de votre appareil au lieu d’un mot de passe. Les clés d’accès sont stockées sur votre appareil ou votre gestionnaire de mots de passe et ne peuvent pas être hameçonnées.",
+    "That passkey could not be saved. Please try again.": "Impossible d’enregistrer cette clé d’accès. Veuillez réessayer.",
+    "That passkey is already registered.": "Cette clé d’accès est déjà enregistrée.",
+    "That passkey was not recognised. Try another sign-in method.": "Cette clé d’accès n’a pas été reconnue. Essayez une autre méthode de connexion.",
+    "This browser cannot save passkeys. Try an up-to-date browser.": "Ce navigateur ne peut pas enregistrer de clés d’accès. Essayez un navigateur à jour.",
+    "This browser does not support passkeys.": "Ce navigateur ne prend pas en charge les clés d’accès."
 }

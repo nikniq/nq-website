@@ -1039,3 +1039,8 @@ h1 .plus-badge { font-size:.9rem; padding:.3rem .55rem; }
 .skill-chip { padding:.2rem .65rem; border-radius:999px; background:var(--panel); border:1px solid var(--line); font-size:.85rem; font-weight:600; }
 @media (max-width:640px) { .skill-row { grid-template-columns:7rem 1fr 2.2rem; } }
 @media (prefers-reduced-motion: reduce) { .sk-fill { transition:none; } }
+
+/* ===== Passkeys ===== */
+.passkey-btn { width: 100%; justify-content: center; margin-bottom: .75rem; }
+.passkey-list { list-style: none; padding: 0; margin: 0 0 1rem; }
+.passkey-list li { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: space-between; align-items: center; padding: .6rem 0; border-bottom: 1px solid var(--line, #8883); }

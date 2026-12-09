@@ -455,5 +455,22 @@
     "Strategy": "戦略",
     "Reflexes": "反射神経",
     "Focus": "集中力",
-    "Spatial sense": "空間認識"
+    "Spatial sense": "空間認識",
+    "Add a passkey": "パスキーを追加",
+    "Added :date": "追加日 :date",
+    "Last used :when": "最終使用 :when",
+    "Passkey": "パスキー",
+    "Passkey added. You can now sign in with it.": "パスキーを追加しました。これでサインインできます。",
+    "Passkey on :device": ":device のパスキー",
+    "Passkey removed.": "パスキーを削除しました。",
+    "Passkeys": "パスキー",
+    "Remove": "削除",
+    "Remove this passkey?": "このパスキーを削除しますか？",
+    "Sign in with a passkey": "パスキーでサインイン",
+    "Sign in with your fingerprint, face or device PIN instead of a password. Passkeys are stored on your device or password manager and cannot be phished.": "パスワードの代わりに、指紋・顔認証・端末のPINでサインインできます。パスキーは端末やパスワードマネージャーに保存され、フィッシングされることはありません。",
+    "That passkey could not be saved. Please try again.": "パスキーを保存できませんでした。もう一度お試しください。",
+    "That passkey is already registered.": "このパスキーはすでに登録されています。",
+    "That passkey was not recognised. Try another sign-in method.": "このパスキーは認識されませんでした。別の方法でサインインしてください。",
+    "This browser cannot save passkeys. Try an up-to-date browser.": "このブラウザーではパスキーを保存できません。最新のブラウザーをお試しください。",
+    "This browser does not support passkeys.": "このブラウザーはパスキーに対応していません。"
 }

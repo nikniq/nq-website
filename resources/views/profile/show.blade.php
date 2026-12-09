@@ -3,7 +3,7 @@
 @section('content')
     <h1>{{ __('Profile') }}</h1>
     <nav class="jump" aria-label="{{ __('Profile sections') }}">
-        <a href="#details">{{ __('Details') }}</a><a href="#plan">{{ __('Plan') }}</a><a href="#visibility">{{ __('Player page') }}</a><a href="#password">{{ __('Password') }}</a>@if(config('social.providers.google.enabled'))<a href="#google">Google</a>@endif<a href="#games">{{ __('Connected games') }}</a><a href="#data">{{ __('Your data') }}</a><a href="#delete">{{ __('Delete account') }}</a>
+        <a href="#details">{{ __('Details') }}</a><a href="#plan">{{ __('Plan') }}</a><a href="#visibility">{{ __('Player page') }}</a><a href="#password">{{ __('Password') }}</a><a href="#passkeys">{{ __('Passkeys') }}</a>@if(config('social.providers.google.enabled'))<a href="#google">Google</a>@endif<a href="#games">{{ __('Connected games') }}</a><a href="#data">{{ __('Your data') }}</a><a href="#delete">{{ __('Delete account') }}</a>
     </nav>
 
     <div class="panel" id="details" style="margin-bottom:1rem">
@@ -64,6 +64,22 @@
         </form>
     </div>
 
+    <div class="panel" id="passkeys" style="margin-bottom:1rem">
+        <h2 style="margin-top:0">{{ __('Passkeys') }}</h2>
+        <p class="muted">{{ __('Sign in with your fingerprint, face or device PIN instead of a password. Passkeys are stored on your device or password manager and cannot be phished.') }}</p>
+        @if($passkeys->isNotEmpty())
+            <ul class="passkey-list">
+                @foreach($passkeys as $passkey)
+                    <li><span>🔑 <strong>{{ $passkey->name }}</strong> <span class="muted">· {{ __('Added :date', ['date' => $passkey->created_at->toFormattedDateString()]) }}@if($passkey->last_used_at) · {{ __('Last used :when', ['when' => $passkey->last_used_at->diffForHumans()]) }}@endif</span></span>
+                        <form method="post" action="{{ route('passkeys.destroy', $passkey) }}" onsubmit="return confirm(@js(__('Remove this passkey?')))">@csrf @method('delete')<button class="btn sm ghost" type="submit">{{ __('Remove') }}</button></form></li>
+                @endforeach
+            </ul>
+        @endif
+        <button type="button" class="btn" hidden data-passkey-add data-options="{{ route('passkeys.options') }}" data-url="{{ route('passkeys.store') }}" data-exists="{{ __('That passkey is already registered.') }}" data-old-browser="{{ __('This browser cannot save passkeys. Try an up-to-date browser.') }}">{{ __('Add a passkey') }}</button>
+        <div class="err" hidden data-passkey-add-error role="alert"></div>
+        <p class="muted" hidden data-passkey-unsupported>{{ __('This browser does not support passkeys.') }}</p>
+    </div>
+
     @if(config('social.providers.google.enabled'))
     <div class="panel" id="google" style="margin-bottom:1rem">
         <h2 style="margin-top:0">{{ __('Google sign-in') }}</h2>
@@ -120,4 +136,5 @@
             </form>
         </details>
     </div>
+@push('head')<script src="/js/passkeys.js?v={{ @filemtime(public_path('js/passkeys.js')) }}" defer></script>@endpush
 @endsection

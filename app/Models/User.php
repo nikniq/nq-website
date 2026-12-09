@@ -51,6 +51,11 @@ class User extends Authenticatable
         return $this->hasMany(PlayerToken::class);
     }
 
+    public function passkeys(): HasMany
+    {
+        return $this->hasMany(Passkey::class);
+    }
+
     public function subscriptions(): HasMany
     {
         return $this->hasMany(Subscription::class);
