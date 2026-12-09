@@ -33,7 +33,7 @@ class PasskeyController extends Controller
     public function register(Request $request): JsonResponse
     {
         $data = $request->validate([
-            'id' => ['required', 'string', 'max:1024'],
+            'id' => ['required', 'string', 'max:512'],
             'clientDataJSON' => ['required', 'string'],
             'authenticatorData' => ['required', 'string'],
             'publicKey' => ['required', 'string'],
@@ -89,7 +89,7 @@ class PasskeyController extends Controller
     public function login(Request $request): JsonResponse
     {
         $data = $request->validate([
-            'id' => ['required', 'string', 'max:1024'],
+            'id' => ['required', 'string', 'max:512'],
             'clientDataJSON' => ['required', 'string'],
             'authenticatorData' => ['required', 'string'],
             'signature' => ['required', 'string'],
