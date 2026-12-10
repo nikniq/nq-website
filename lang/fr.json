@@ -472,5 +472,14 @@
     "That passkey is already registered.": "Cette clé d’accès est déjà enregistrée.",
     "That passkey was not recognised. Try another sign-in method.": "Cette clé d’accès n’a pas été reconnue. Essayez une autre méthode de connexion.",
     "This browser cannot save passkeys. Try an up-to-date browser.": "Ce navigateur ne peut pas enregistrer de clés d’accès. Essayez un navigateur à jour.",
-    "This browser does not support passkeys.": "Ce navigateur ne prend pas en charge les clés d’accès."
+    "This browser does not support passkeys.": "Ce navigateur ne prend pas en charge les clés d’accès.",
+    "Change to :mode": "Passer à : :mode",
+    "Checkpoint": "Point de contrôle",
+    "Game finished": "Partie terminée",
+    "Level complete": "Niveau terminé",
+    "Opened": "Ouvert",
+    "Show all :n": "Tout afficher (:n)",
+    "Theme: dark": "Thème : sombre",
+    "Theme: light": "Thème : clair",
+    "Theme: match device": "Thème : comme l’appareil"
 }

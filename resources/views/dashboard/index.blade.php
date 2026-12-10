@@ -103,7 +103,7 @@
     @if($gameStats->isEmpty())
         <p class="muted">{{ __('Play a game that is signed in with your NikniQ account and its scores will show up here.') }}</p>
     @else
-        <table>
+        <div class="table-scroll"><table>
             <thead><tr><th>{{ __('Game') }}</th><th class="num">{{ __('Best') }}</th><th class="num">{{ __('Rank') }}</th><th class="num">{{ __('Plays') }}</th><th class="num">{{ __('Wins') }}</th><th>{{ __('Last level') }}</th><th>{{ __('Last played') }}</th></tr></thead>
             <tbody>
             @foreach($gameStats as $s)
@@ -118,28 +118,33 @@
                 </tr>
             @endforeach
             </tbody>
-        </table>
+        </table></div>
     @endif
 
     <h2>{{ __('Recent activity') }}</h2>
     @if($activity->isEmpty())
         <p class="muted">{{ __('Nothing yet.') }}</p>
     @else
-        <table>
+        @php($eventLabels = ['game_over' => __('Game finished'), 'launch' => __('Opened'), 'checkpoint' => __('Checkpoint'), 'level_complete' => __('Level complete'), 'win' => __('Won')])
+        @foreach($activity->chunk(8) as $i => $chunk)
+            @if($i === 1)<details class="more-activity"><summary>{{ __('Show all :n', ['n' => $activity->count()]) }}</summary>@endif
+            @if($i <= 1)<div class="table-scroll"><table>
             <thead><tr><th>{{ __('When') }}</th><th>{{ __('Game') }}</th><th>{{ __('Event') }}</th><th class="num">{{ __('Score') }}</th><th>{{ __('Level') }}</th><th>{{ __('Result') }}</th></tr></thead>
-            <tbody>
-            @foreach($activity as $e)
+            <tbody>@endif
+            @foreach($chunk as $e)
                 <tr>
                     <td class="muted" title="{{ $e->occurred_at }}">{{ $e->occurred_at->diffForHumans() }}</td>
-                    <td>{{ $e->game?->name ?? '—' }}</td>
-                    <td><code>{{ $e->event }}</code></td>
+                    <td>@if($e->game)<a href="{{ route('games.show', $e->game) }}">{{ $e->game->name }}</a>@else—@endif</td>
+                    <td>{{ $eventLabels[$e->event] ?? \Illuminate\Support\Str::ucfirst(str_replace(['_', '-'], ' ', $e->event)) }}</td>
                     <td class="num">{{ $e->score !== null ? number_format($e->score) : '' }}</td>
                     <td>{{ $e->level }}</td>
                     <td>@if($e->won === true)<span style="color:var(--ok)">{{ __('Won') }}</span>@elseif($e->won === false)<span class="muted">{{ __('Lost') }}</span>@endif</td>
                 </tr>
             @endforeach
-            </tbody>
-        </table>
+            @if($i === 0 || $loop->last)</tbody>
+        </table></div>@endif
+            @if($i >= 1 && $loop->last)</details>@endif
+        @endforeach
     @endif
     @endif
 @endsection

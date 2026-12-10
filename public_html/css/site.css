@@ -1,5 +1,5 @@
 /* Site styles. Linked from layouts/app.blade.php with ?v=<mtime>, so edits bust the cache. */
-:root { color-scheme:dark; --bg:#0b1020; --panel:#121a30; --panel-2:#182340; --line:rgba(255,255,255,.1); --text:#e6ecff; --muted:#a8b3d1; --strong:#fff; --accent:#d61f66; --accent-2:#00d1ff; --link:#00d1ff; --btn-text:#021122; --gold:#ffc857; --ok:#3ddc97; --danger:#ff6b6b; --header:linear-gradient(90deg,#0f172a,#1b1033); --input:#fff; --input-text:#0b1220; --code:#0a0f1e; --shadow:rgba(0,0,0,.6); --focus:#ffc857; }
+:root { color-scheme:dark; --bg:#0b1020; --panel:#121a30; --panel-2:#182340; --line:rgba(255,255,255,.1); --text:#e6ecff; --muted:#a8b3d1; --strong:#fff; --accent:#d61f66; --accent-2:#00d1ff; --link:#00d1ff; --btn-text:#021122; --gold:#ffc857; --ok:#3ddc97; --danger:#ff6b6b; --header:linear-gradient(90deg,#0f172a,#1b1033); --input:#0e1528; --input-text:#e6ecff; --code:#0a0f1e; --shadow:rgba(0,0,0,.6); --focus:#ffc857; }
 :root[data-theme="light"] { color-scheme:light; --bg:#f5f7fb; --panel:#ffffff; --panel-2:#eef1f7; --line:rgba(15,23,42,.12); --text:#111827; --muted:#4b5563; --strong:#0b1020; --accent:#c2185b; --accent-2:#0077b6; --link:#005f92; --btn-text:#ffffff; --gold:#9a6700; --ok:#047857; --danger:#b91c1c; --header:linear-gradient(90deg,#ffffff,#f3eefc); --input:#fff; --input-text:#111827; --code:#eef1f7; --shadow:rgba(15,23,42,.18); --focus:#7c3aed; }
 @media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) { color-scheme:light; --bg:#f5f7fb; --panel:#ffffff; --panel-2:#eef1f7; --line:rgba(15,23,42,.12); --text:#111827; --muted:#4b5563; --strong:#0b1020; --accent:#c2185b; --accent-2:#0077b6; --link:#005f92; --btn-text:#ffffff; --gold:#9a6700; --ok:#047857; --danger:#b91c1c; --header:linear-gradient(90deg,#ffffff,#f3eefc); --input:#fff; --input-text:#111827; --code:#eef1f7; --shadow:rgba(15,23,42,.18); --focus:#7c3aed; } }
 * { box-sizing:border-box; }
@@ -1044,3 +1044,10 @@ h1 .plus-badge { font-size:.9rem; padding:.3rem .55rem; }
 .passkey-btn { width: 100%; justify-content: center; margin-bottom: .75rem; }
 .passkey-list { list-style: none; padding: 0; margin: 0 0 1rem; }
 .passkey-list li { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: space-between; align-items: center; padding: .6rem 0; border-bottom: 1px solid var(--line, #8883); }
+
+/* ===== Usability: dark fields, activity fold ===== */
+input::placeholder, textarea::placeholder { color:var(--muted); opacity:.85; }
+input:focus-visible, select:focus-visible, textarea:focus-visible { outline:3px solid color-mix(in srgb, var(--accent-2) 45%, transparent); outline-offset:1px; }
+.more-activity { margin-top:.75rem; }
+.more-activity > summary { cursor:pointer; display:inline-block; padding:.5rem 1rem; border:1px solid var(--line); border-radius:999px; font-weight:600; margin-bottom:.75rem; }
+.more-activity > summary:hover { border-color:var(--accent-2); }

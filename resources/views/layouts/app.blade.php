@@ -62,7 +62,7 @@
                 <a class="nav-link" href="{{ route('login') }}">{{ __('Log in') }}</a>
                 @unless(request()->routeIs('register*'))<a class="pill" href="{{ route('register') }}">{{ __('Sign up') }}</a>@endunless
             @endauth
-            <button type="button" class="theme-toggle" id="theme-toggle" aria-label="{{ __('Switch to light mode') }}" title="{{ __('Switch theme') }}">☀</button>
+            <button type="button" class="theme-toggle" id="theme-toggle" aria-label="{{ __('Theme: match device') }}" title="{{ __('Theme: match device') }}">◐</button>
             <button type="button" class="theme-toggle" id="calm-toggle" aria-pressed="false" aria-label="{{ __('Calm mode: larger text, less motion') }}" title="{{ __('Calm mode') }}">Aa</button>
             <details class="menu">
                 <summary aria-label="{{ __('Menu') }}"><span aria-hidden="true">☰</span></summary>
@@ -71,7 +71,7 @@
                     @foreach($navLinks as [$route, $label])
                         <a href="{{ route($route) }}" @if(request()->routeIs($route === 'admin.games.index' ? 'admin.*' : ($route === 'news.index' ? 'news.*' : $route))) aria-current="page" @endif>{{ $label }}</a>
                     @endforeach
-                    <button type="button" onclick="document.getElementById('theme-toggle').click()">◐&nbsp; {{ __('Light / dark mode') }}</button>
+                    <button type="button" onclick="document.getElementById('theme-toggle').click()" data-theme-label>◐&nbsp; {{ __('Theme: match device') }}</button>
                     <button type="button" onclick="document.getElementById('calm-toggle').click()">Aa&nbsp; {{ __('Calm mode (larger text)') }}</button>
                     <nav class="lang-switch" aria-label="{{ __('Language') }}">@foreach(config('portal.locales') as $code => $name)<a href="{{ $langUrl($code) }}" hreflang="{{ $code }}" lang="{{ $code }}" @if(app()->isLocale($code)) aria-current="true" @endif>{{ $name }}</a>@endforeach</nav>
                     @auth
@@ -154,9 +154,27 @@
 <script>
 (function () {
     var root = document.documentElement, btn = document.getElementById('theme-toggle');
-    function current() { var t = root.getAttribute('data-theme'); if (t) return t; return window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; }
-    function sync() { var light = current() === 'light'; btn.textContent = light ? '☾' : '☀'; btn.setAttribute('aria-label', light ? @json(__('Switch to dark mode')) : @json(__('Switch to light mode'))); }
-    btn.addEventListener('click', function () { var next = current() === 'light' ? 'dark' : 'light'; root.setAttribute('data-theme', next); try { localStorage.setItem('theme', next); } catch (e) {} sync(); });
+    // Theme: system (follows the device), light or dark; the button cycles through them.
+    var modes = ['system', 'light', 'dark'];
+    var icons = { system: '◐', light: '☀', dark: '☾' };
+    var names = { system: @json(__('Theme: match device')), light: @json(__('Theme: light')), dark: @json(__('Theme: dark')) };
+    var meta = document.querySelectorAll('meta[name=theme-color]');
+    function mode() { var t = root.getAttribute('data-theme'); return t === 'light' || t === 'dark' ? t : 'system'; }
+    function sync() {
+        var m = mode(), next = modes[(modes.indexOf(m) + 1) % 3];
+        btn.textContent = icons[m];
+        btn.setAttribute('aria-label', names[m] + '. ' + @json(__('Change to :mode', ['mode' => '__M__'])).replace('__M__', names[next]));
+        btn.title = names[m];
+        // Browser chrome colour follows a forced theme; otherwise each tag's media query decides.
+        meta.forEach(function (el) { if (!el.dataset.media) el.dataset.media = el.getAttribute('media') || ''; if (m === 'system') el.setAttribute('media', el.dataset.media); else el.setAttribute('media', el.dataset.media.indexOf(m) > -1 ? 'all' : 'not all'); });
+        document.querySelectorAll('[data-theme-label]').forEach(function (el) { el.textContent = icons[m] + '\u00a0 ' + names[m]; });
+    }
+    btn.addEventListener('click', function () {
+        var next = modes[(modes.indexOf(mode()) + 1) % 3];
+        if (next === 'system') root.removeAttribute('data-theme'); else root.setAttribute('data-theme', next);
+        try { if (next === 'system') localStorage.removeItem('theme'); else localStorage.setItem('theme', next); } catch (e) {}
+        sync();
+    });
     sync();
 
     var calm = document.getElementById('calm-toggle');

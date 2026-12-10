@@ -472,5 +472,14 @@
     "That passkey is already registered.": "Dieser Passkey ist bereits registriert.",
     "That passkey was not recognised. Try another sign-in method.": "Dieser Passkey wurde nicht erkannt. Versuche eine andere Anmeldemethode.",
     "This browser cannot save passkeys. Try an up-to-date browser.": "Dieser Browser kann keine Passkeys speichern. Versuche einen aktuellen Browser.",
-    "This browser does not support passkeys.": "Dieser Browser unterstützt keine Passkeys."
+    "This browser does not support passkeys.": "Dieser Browser unterstützt keine Passkeys.",
+    "Change to :mode": "Wechseln zu: :mode",
+    "Checkpoint": "Checkpoint",
+    "Game finished": "Spiel beendet",
+    "Level complete": "Level geschafft",
+    "Opened": "Geöffnet",
+    "Show all :n": "Alle :n anzeigen",
+    "Theme: dark": "Design: dunkel",
+    "Theme: light": "Design: hell",
+    "Theme: match device": "Design: wie Gerät"
 }

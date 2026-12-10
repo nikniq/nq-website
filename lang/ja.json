@@ -472,5 +472,14 @@
     "That passkey is already registered.": "このパスキーはすでに登録されています。",
     "That passkey was not recognised. Try another sign-in method.": "このパスキーは認識されませんでした。別の方法でサインインしてください。",
     "This browser cannot save passkeys. Try an up-to-date browser.": "このブラウザーではパスキーを保存できません。最新のブラウザーをお試しください。",
-    "This browser does not support passkeys.": "このブラウザーはパスキーに対応していません。"
+    "This browser does not support passkeys.": "このブラウザーはパスキーに対応していません。",
+    "Change to :mode": ":mode に切り替え",
+    "Checkpoint": "チェックポイント",
+    "Game finished": "ゲーム終了",
+    "Level complete": "レベルクリア",
+    "Opened": "起動",
+    "Show all :n": "すべて表示（:n件）",
+    "Theme: dark": "テーマ：ダーク",
+    "Theme: light": "テーマ：ライト",
+    "Theme: match device": "テーマ：端末に合わせる"
 }
