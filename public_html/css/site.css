@@ -1067,3 +1067,9 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline:3px 
 .lb-me td { background:color-mix(in srgb, var(--gold) 14%, transparent); }
 .lb-me td:first-child { box-shadow:inset 3px 0 0 var(--gold); }
 .you-tag { display:inline-block; font-size:.75rem; font-weight:700; padding:.05rem .45rem; border-radius:999px; background:var(--gold); color:var(--bg); vertical-align:middle; }
+/* Tablets and small laptops: the full link row would wrap, so use the menu. */
+@media (max-width:1060px) {
+    nav.main .nav-link { display:none !important; }
+    .menu { display:block; }
+    header.site .wrap { flex-wrap:nowrap; }
+}
