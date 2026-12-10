@@ -42,7 +42,7 @@
     @else
         <div class="grid">
             @foreach($champions as $c)
-                <article class="card">
+                <article class="card champ">
                     <a class="thumb" href="{{ route('games.show', $c['game']) }}" aria-label="{{ $c['game']->name }}">
                         @if($c['game']->thumbnailUrl())<img src="{{ $c['game']->thumbnailUrl() }}" alt="" width="640" height="360" loading="lazy">@endif
                         <span class="thumb-shade"></span>
