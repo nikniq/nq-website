@@ -1063,3 +1063,4 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline:3px 
 .acct .menu-panel form { margin:0; }
 .acct-who { margin:0 0 .3rem; padding:0 .7rem; font-size:.85rem; }
 .new-note { margin:.2rem 0 1.2rem; }
+.brag { display:flex; flex-wrap:wrap; gap:.6rem; align-items:center; margin:-.4rem 0 1.2rem; }

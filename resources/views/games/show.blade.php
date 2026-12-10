@@ -66,6 +66,10 @@
             <div class="stat"><div class="v">{{ $myStats->plays }}</div><div class="l">{{ __('Your plays') }}</div></div>
         @endif
     </div>
+    @if($myStats && $myStats->best_score)
+        @php($brag = __('I scored :score in :name on :site. Can you beat it?', ['score' => number_format($myStats->best_score), 'name' => $game->name, 'site' => config('portal.name')]))
+        <p class="brag"><button type="button" class="btn sm" data-share data-share-text data-title="{{ $game->name }}" data-text="{{ $brag }}" data-url="{{ route('games.show', $game) }}">🏆 {{ __('Share my best score') }}</button>@if($myRank === 1)<span class="muted"> {{ __('You hold the top score!') }}</span>@endif</p>
+    @endif
 
     @if(count($game->screenshotUrls()))
         <section class="shots" aria-labelledby="shots-h">

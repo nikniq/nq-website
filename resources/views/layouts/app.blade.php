@@ -213,7 +213,7 @@
         var b = e.target.closest('[data-share]'); if (!b) return;
         var data = { title: b.dataset.title, text: b.dataset.text, url: b.dataset.url };
         if (navigator.share) { navigator.share(data).catch(function () {}); return; }
-        if (navigator.clipboard) navigator.clipboard.writeText(data.url).then(function () { var old = b.textContent; b.textContent = @json(__('Link copied')); setTimeout(function () { b.textContent = old; }, 1600); });
+        if (navigator.clipboard) navigator.clipboard.writeText(b.hasAttribute('data-share-text') ? data.text + ' ' + data.url : data.url).then(function () { var old = b.textContent; b.textContent = @json(__('Link copied')); setTimeout(function () { b.textContent = old; }, 1600); });
     });
 
     // Favourite stars: toggle in place instead of reloading the page.
