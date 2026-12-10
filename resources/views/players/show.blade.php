@@ -41,9 +41,10 @@
 
     @if($favourites->isNotEmpty())
         <h2>{{ __('Favourite games') }}</h2>
+        @php($favIds = auth()->check() ? auth()->user()->favouriteGames()->pluck('games.id')->all() : [])
         <div class="grid">
             @foreach($favourites as $game)
-                @include('games._card', ['game' => $game, 'favouriteIds' => auth()->check() ? auth()->user()->favouriteGames()->pluck('games.id')->all() : []])
+                @include('games._card', ['game' => $game, 'favouriteIds' => $favIds])
             @endforeach
         </div>
     @endif

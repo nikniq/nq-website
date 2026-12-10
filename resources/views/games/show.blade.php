@@ -94,9 +94,10 @@
 
     @if($related->isNotEmpty())
         <h2>{{ __('You might also like') }}</h2>
+        @php($favIds = auth()->check() ? auth()->user()->favouriteGames()->pluck('games.id')->all() : [])
         <div class="grid">
             @foreach($related as $other)
-                @include('games._card', ['game' => $other, 'favouriteIds' => auth()->check() ? auth()->user()->favouriteGames()->pluck('games.id')->all() : []])
+                @include('games._card', ['game' => $other, 'favouriteIds' => $favIds])
             @endforeach
         </div>
     @endif
