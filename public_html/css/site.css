@@ -1051,3 +1051,14 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline:3px 
 .more-activity { margin-top:.75rem; }
 .more-activity > summary { cursor:pointer; display:inline-block; padding:.5rem 1rem; border:1px solid var(--line); border-radius:999px; font-weight:600; margin-bottom:.75rem; }
 .more-activity > summary:hover { border-color:var(--accent-2); }
+
+/* ===== Account menu (desktop header) ===== */
+.acct { position:relative; }
+.acct > summary { list-style:none; cursor:pointer; display:flex; align-items:center; gap:.25rem; padding:3px 6px 3px 3px; border:1px solid var(--line); border-radius:999px; }
+.acct > summary::-webkit-details-marker { display:none; }
+.acct > summary > span:first-child, .acct > summary img { width:34px; height:34px; border-radius:50%; display:grid; place-items:center; font-weight:700; color:#fff; background:linear-gradient(135deg,var(--accent),var(--accent-2)); object-fit:cover; }
+.acct .caret { font-size:.75rem; color:var(--muted); }
+.acct[open] > summary, .acct > summary:hover { border-color:var(--accent-2); }
+.acct .menu-panel { top:50px; }
+.acct .menu-panel form { margin:0; }
+.acct-who { margin:0 0 .3rem; padding:0 .7rem; font-size:.85rem; }

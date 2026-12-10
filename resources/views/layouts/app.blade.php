@@ -54,10 +54,21 @@
         @php($navLinks = array_values(array_filter([['games.index', __('Games')], ['hall', __('Hall of fame')], ['news.index', __('News')], ['pricing', __('Pricing')], auth()->check() ? ['dashboard', __('My dashboard')] : null, auth()->check() ? ['profile', __('Profile')] : null, auth()->user()?->is_admin ? ['admin.games.index', __('Admin')] : null])))
         <nav class="main" aria-label="{{ __('Main') }}">
             @foreach($navLinks as [$route, $label])
+                @continue(in_array($route, ['profile', 'admin.games.index'], true))
                 <a class="nav-link" href="{{ route($route) }}" @if(request()->routeIs($route === 'admin.games.index' ? 'admin.*' : ($route === 'news.index' ? 'news.*' : $route))) aria-current="page" @endif>{{ $label }}</a>
             @endforeach
             @auth
-                <form class="nav-link" method="post" action="{{ route('logout') }}">@csrf<button type="submit">{{ __('Log out') }}</button></form>
+                @php($me = auth()->user())
+                <details class="acct nav-link">
+                    <summary aria-label="{{ __('Account menu') }}" title="{{ $me->name }}">@if($me->avatar)<img src="{{ $me->avatar }}" alt="" width="34" height="34">@else<span aria-hidden="true">{{ mb_strtoupper(mb_substr($me->name, 0, 1)) }}</span>@endif<span class="caret" aria-hidden="true">▾</span></summary>
+                    <div class="menu-panel">
+                        <p class="muted acct-who">{{ __('Signed in as :name', ['name' => $me->name]) }}</p>
+                        <a href="{{ route('dashboard') }}" @if(request()->routeIs('dashboard')) aria-current="page" @endif>{{ __('My dashboard') }}</a>
+                        <a href="{{ route('profile') }}" @if(request()->routeIs('profile')) aria-current="page" @endif>{{ __('Profile') }}</a>
+                        @if($me->is_admin)<a href="{{ route('admin.games.index') }}" @if(request()->routeIs('admin.*')) aria-current="page" @endif>{{ __('Admin') }}</a>@endif
+                        <form method="post" action="{{ route('logout') }}">@csrf<button type="submit">{{ __('Log out') }}</button></form>
+                    </div>
+                </details>
             @else
                 <a class="nav-link" href="{{ route('login') }}">{{ __('Log in') }}</a>
                 @unless(request()->routeIs('register*'))<a class="pill" href="{{ route('register') }}">{{ __('Sign up') }}</a>@endunless
@@ -186,10 +197,10 @@
     // and "/" focuses the catalogue search.
     document.addEventListener('click', function (e) {
         var c = e.target.closest('.flash-close'); if (c) c.closest('.flash').remove();
-        var m = document.querySelector('.menu[open]'); if (m && !m.contains(e.target)) m.removeAttribute('open');
+        document.querySelectorAll('.menu[open], .acct[open]').forEach(function (m) { if (!m.contains(e.target)) m.removeAttribute('open'); });
     });
     document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape') { var m = document.querySelector('.menu[open]'); if (m) { m.removeAttribute('open'); m.querySelector('summary').focus(); } }
+        if (e.key === 'Escape') { var m = document.querySelector('.menu[open], .acct[open]'); if (m) { m.removeAttribute('open'); m.querySelector('summary').focus(); } }
         var tag = (document.activeElement && document.activeElement.tagName) || '';
         if (e.key === '/' && !/INPUT|TEXTAREA|SELECT/.test(tag)) { var q = document.querySelector('input[name=q]'); if (q) { e.preventDefault(); q.focus(); } }
     });
