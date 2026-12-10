@@ -6,6 +6,16 @@
 
     @if($daily)@include('games._daily', ['daily' => $daily])@endif
 
+    @php($isNew = $summary['games'] === 0 && $progress['explored'] === 0)
+    @if($isNew)
+        <h2 style="margin-top:.4rem">{{ __('Get started') }}</h2>
+        <ol class="steps">
+            <li><strong>{{ __('Pick a game') }}</strong>{!! __('Browse the :link or try one of the picks below.', ['link' => '<a href="'.e(route('games.index')).'">'.e(__('catalogue')).'</a>']) !!}</li>
+            <li><strong>{{ __('Sign in inside the game') }}</strong>{{ __('Choose “Sign in with NikniQ” in the game so your scores come back here.') }}</li>
+            <li><strong>{{ __('Star your favourites') }}</strong>{{ __('Tap ☆ on any game to keep it at the top of your list.') }}</li>
+        </ol>
+        <p class="muted new-note">{{ __('Your streak, progress and skills profile will appear here after your first game.') }}</p>
+    @else
     @php($st = $progress['streak'])
     <section class="progress-panel" aria-labelledby="progress-h">
         <h2 id="progress-h">{{ __('Your progress') }}</h2>
@@ -50,8 +60,10 @@
         <p class="muted sk-note">{{ __('Just for fun: a guide to what you practise, not a medical or cognitive test.') }}</p>
     </section>
 
+    @endif
+
     @if($recommended->isNotEmpty())
-        <h2>{{ __('Recommended for you') }}</h2>
+        <h2>{{ $isNew ? __('Good games to start with') : __('Recommended for you') }}</h2>
         <div class="rec-grid">
             @foreach($recommended as $r)
                 <a class="rec-card" href="{{ route('games.show', $r['game']) }}">
@@ -65,15 +77,9 @@
     @endif
 
     @if($summary['games'] === 0)
-        <h2 style="margin-top:.4rem">{{ __('Get started') }}</h2>
-        <ol class="steps">
-            <li><strong>{{ __('Pick a game') }}</strong>{!! __('Browse the :link or try one of the picks below.', ['link' => '<a href="'.e(route('games.index')).'">'.e(__('catalogue')).'</a>']) !!}</li>
-            <li><strong>{{ __('Sign in inside the game') }}</strong>{{ __('Choose “Sign in with NikniQ” in the game so your scores come back here.') }}</li>
-            <li><strong>{{ __('Star your favourites') }}</strong>{{ __('Tap ☆ on any game to keep it at the top of your list.') }}</li>
-        </ol>
         <h2>{{ __('Popular right now') }}</h2>
         <div class="grid" style="margin-bottom:1.2rem">
-            @foreach($suggested as $game)
+            @foreach($suggested->reject(fn ($g) => $recommended->contains(fn ($r) => $r['game']->is($g))) as $game)
                 @include('games._card', ['game' => $game, 'favouriteIds' => $favourites->pluck('id')->all()])
             @endforeach
         </div>

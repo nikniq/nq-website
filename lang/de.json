@@ -482,5 +482,8 @@
     "Theme: dark": "Design: dunkel",
     "Theme: light": "Design: hell",
     "Theme: match device": "Design: wie Gerät",
-    "Account menu": "Kontomenü"
+    "Account menu": "Kontomenü",
+    "Try it for :skill": "Ausprobieren für: :skill",
+    "Good games to start with": "Gute Spiele für den Anfang",
+    "Your streak, progress and skills profile will appear here after your first game.": "Deine Serie, dein Fortschritt und dein Fähigkeitenprofil erscheinen hier nach deinem ersten Spiel."
 }

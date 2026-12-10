@@ -78,7 +78,7 @@ class ProgressService
         $recent = GameEvent::where('user_id', $user->id)->where('occurred_at', '>=', now()->subDay())->distinct()->pluck('game_id')->flip();
         $tried = PlayerGameStat::where('user_id', $user->id)->pluck('game_id')->flip();
 
-        return Game::enabled()->whereNotNull('url')->get()
+        $ranked = Game::enabled()->whereNotNull('url')->get()
             ->reject(fn ($g) => isset($recent[$g->id]))
             ->map(function (Game $g) use ($profile, $tried) {
                 $need = 0.0;
@@ -93,9 +93,38 @@ class ProgressService
                 $score = $need + (isset($tried[$g->id]) ? 0 : 1.5) + ($g->is_featured ? .3 : 0) + (crc32(now()->toDateString().$g->id) % 100) / 400;
                 $reason = $best ? __('Builds your :skill', ['skill' => mb_strtolower(Skills::label($best[0]))]) : __('Something different');
 
-                return ['game' => $g, 'score' => $score, 'reason' => $reason, 'skills' => Skills::summary($g->slug)];
+                return ['game' => $g, 'score' => $score, 'reason' => $reason, 'skills' => Skills::summary($g->slug), 'top' => $best[0] ?? null];
             })
-            ->sortByDesc('score')->take($limit)->values();
+            ->sortByDesc('score')->values();
+
+        if ($profile['ready']) {
+            return $ranked->take($limit)->map(fn ($r) => array_diff_key($r, ['top' => 1]))->values();
+        }
+
+        // New players: a spread of different skills to try, not four games that all train the same thing.
+        $picked = collect();
+        $seen = [];
+        foreach ($ranked as $r) {
+            $top = array_key_first(collect(Skills::for($r['game']->slug))->sortDesc()->all());
+            if ($top && ! isset($seen[$top])) {
+                $seen[$top] = true;
+                $r['reason'] = __('Try it for :skill', ['skill' => mb_strtolower(Skills::label($top))]);
+                $picked->push($r);
+            }
+            if ($picked->count() >= $limit) {
+                break;
+            }
+        }
+        foreach ($ranked as $r) {
+            if ($picked->count() >= $limit) {
+                break;
+            }
+            if (! $picked->contains(fn ($p) => $p['game']->is($r['game']))) {
+                $picked->push($r);
+            }
+        }
+
+        return $picked->map(fn ($r) => array_diff_key($r, ['top' => 1]))->values();
     }
 
     /** Every distinct day (Y-m-d, app timezone) the player did anything in a game, newest first. */

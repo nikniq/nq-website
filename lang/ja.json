@@ -482,5 +482,8 @@
     "Theme: dark": "テーマ：ダーク",
     "Theme: light": "テーマ：ライト",
     "Theme: match device": "テーマ：端末に合わせる",
-    "Account menu": "アカウントメニュー"
+    "Account menu": "アカウントメニュー",
+    "Try it for :skill": ":skill を鍛えるならこれ",
+    "Good games to start with": "はじめにおすすめのゲーム",
+    "Your streak, progress and skills profile will appear here after your first game.": "最初のゲームを遊ぶと、連続記録・進み具合・スキルプロフィールがここに表示されます。"
 }
