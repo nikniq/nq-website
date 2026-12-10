@@ -489,5 +489,6 @@
     "I scored :score in :name on :site. Can you beat it?": ":site の :name で :score 点を取りました。超えられるかな？",
     "Share my best score": "自己ベストをシェア",
     "You hold the top score!": "あなたがトップスコアです！",
-    "Match any word instead": "いずれかの語に一致で探す"
+    "Match any word instead": "いずれかの語に一致で探す",
+    "You": "あなた"
 }

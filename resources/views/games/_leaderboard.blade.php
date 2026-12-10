@@ -8,9 +8,9 @@
         <thead><tr><th class="num">#</th><th>{{ __('Player') }}</th><th class="num">{{ __('Best score') }}</th><th class="num hide-sm">{{ __('Plays') }}</th><th class="num hide-sm">{{ __('Wins') }}</th><th class="hide-sm">{{ __('Last played') }}</th></tr></thead>
         <tbody>
         @foreach($rows as $row)
-            <tr @if(auth()->id() === $row['player']['id']) style="background:rgba(255,200,87,.08)" @endif>
+            <tr @if(auth()->id() === $row['player']['id']) class="lb-me" aria-current="true" @endif>
                 <td class="num">{{ $row['rank'] }}</td>
-                <td><a href="{{ route('players.show', $row['player']['id']) }}">@if($row['player']['avatar'])<img class="avatar" src="{{ $row['player']['avatar'] }}" alt=""> @endif{{ $row['player']['name'] }}</a>@if($row['player']['plus'] ?? false) <span class="plus-badge" title="{{ __('Plus supporter') }}">PLUS</span>@endif</td>
+                <td><a href="{{ route('players.show', $row['player']['id']) }}">@if($row['player']['avatar'])<img class="avatar" src="{{ $row['player']['avatar'] }}" alt=""> @endif{{ $row['player']['name'] }}</a>@if(auth()->id() === $row['player']['id']) <span class="you-tag">{{ __('You') }}</span>@endif @if($row['player']['plus'] ?? false) <span class="plus-badge" title="{{ __('Plus supporter') }}">PLUS</span>@endif</td>
                 <td class="num">{{ number_format($row['best_score']) }}</td>
                 <td class="num hide-sm">{{ $row['plays'] }}</td>
                 <td class="num hide-sm">{{ $row['wins'] }}</td>

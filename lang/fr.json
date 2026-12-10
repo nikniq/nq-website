@@ -489,5 +489,6 @@
     "I scored :score in :name on :site. Can you beat it?": "J’ai fait :score à :name sur :site. Tu peux faire mieux ?",
     "Share my best score": "Partager mon meilleur score",
     "You hold the top score!": "Vous détenez le meilleur score !",
-    "Match any word instead": "Chercher n’importe quel mot"
+    "Match any word instead": "Chercher n’importe quel mot",
+    "You": "Vous"
 }

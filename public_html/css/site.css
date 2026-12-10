@@ -1064,3 +1064,6 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline:3px 
 .acct-who { margin:0 0 .3rem; padding:0 .7rem; font-size:.85rem; }
 .new-note { margin:.2rem 0 1.2rem; }
 .brag { display:flex; flex-wrap:wrap; gap:.6rem; align-items:center; margin:-.4rem 0 1.2rem; }
+.lb-me td { background:color-mix(in srgb, var(--gold) 14%, transparent); }
+.lb-me td:first-child { box-shadow:inset 3px 0 0 var(--gold); }
+.you-tag { display:inline-block; font-size:.75rem; font-weight:700; padding:.05rem .45rem; border-radius:999px; background:var(--gold); color:var(--bg); vertical-align:middle; }
