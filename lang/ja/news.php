@@ -1,6 +1,10 @@
 <?php
 
 return [
+    'your-progress-and-a-game-every-day' => [
+        'title' => 'あなたの進み具合と、毎日のゲーム',
+        'summary' => 'ダッシュボードに今日のゲーム、連続記録、スキルプロフィールが登場。パスキーでのサインインと、端末に合わせるテーマにも対応しました。',
+    ],
     'a-fresh-look-and-a-toolkit-for-game-makers' => [
         'title' => '新しいデザイン',
         'summary' => 'ポータルが落ち着いた親しみやすいデザインになりました。',

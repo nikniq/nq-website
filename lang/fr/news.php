@@ -1,6 +1,10 @@
 <?php
 
 return [
+    'your-progress-and-a-game-every-day' => [
+        'title' => 'Votre progression, et un jeu pour chaque jour',
+        'summary' => 'Un jeu du jour, des séries et un profil de compétences sur votre tableau de bord, plus la connexion par clé d’accès et un thème qui suit votre appareil.',
+    ],
     'a-fresh-look-and-a-toolkit-for-game-makers' => [
         'title' => 'Un nouveau look',
         'summary' => 'Le portail adopte un design plus calme et plus convivial.',

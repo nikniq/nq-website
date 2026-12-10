@@ -12,6 +12,7 @@ use Illuminate\Support\Collection;
 class News
 {
     public const ARTICLES = [
+        ['your-progress-and-a-game-every-day', 'Your progress, and a game for every day', '2026-12-11', 'A daily game pick, streaks and a skills profile on your dashboard, plus passkey sign-in and a theme that follows your device.', '/images/games/mahjong.jpg'],
         ['a-fresh-look-and-a-toolkit-for-game-makers', 'A fresh look', '2026-11-05', 'The portal has a calmer, friendlier design.', '/images/games/space-invaders.jpg'],
         ['calm-mode-and-dementia-friendly-games', 'Calm mode and dementia-friendly games', '2026-10-25', 'A new filter finds games with a gentle pace and simple rules, and calm mode turns down motion and colour across the site.', '/images/games/reversi.jpg'],
         ['one-account-for-every-game', 'One account for every NikniQ game', '2026-10-21', 'The new nikniq.com portal brings every game together, with favourites, saved scores and leaderboards under a single sign-in.', '/images/games/pacman.jpg'],
