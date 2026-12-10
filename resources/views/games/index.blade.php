@@ -164,7 +164,11 @@
             @php($needle = \Illuminate\Support\Str::lower($query))
             @php($close = $query !== '' ? $all->map(fn ($g) => [$g, levenshtein($needle, \Illuminate\Support\Str::lower($g->name))])->filter(fn ($p) => $p[1] <= max(2, intdiv(strlen($needle), 3)))->sortBy(fn ($p) => $p[1])->first() : null)
             @if($close)<p>{!! __('Did you mean :link?', ['link' => '<a href="'.e(route('games.show', $close[0])).'"><strong>'.e($close[0]->name).'</strong></a>']) !!}</p>@endif
-            <a class="btn" href="{{ route('games.index') }}">{{ __('Show all games') }}</a>
+            @php($anyHelps = str_word_count($query) > 1 && request('match') !== 'any' && (new \App\Support\GameSearch($query, namesOnly: request('in') === 'name', matchAny: true))->apply($all, rank: false)->isNotEmpty())
+            @if($anyHelps)
+                <a class="btn" href="{{ route('games.index', array_merge(request()->query(), ['match' => 'any'])) }}">{{ __('Match any word instead') }}</a>
+            @endif
+            <a class="btn @if($anyHelps) ghost @endif" href="{{ route('games.index') }}">{{ __('Show all games') }}</a>
             <a class="btn ghost" href="{{ route('games.random') }}">🎲 {{ __('Surprise me') }}</a>
         </div>
         @php($picks = $all->where('is_featured', true)->take(4))

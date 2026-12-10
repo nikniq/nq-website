@@ -488,5 +488,6 @@
     "Your streak, progress and skills profile will appear here after your first game.": "最初のゲームを遊ぶと、連続記録・進み具合・スキルプロフィールがここに表示されます。",
     "I scored :score in :name on :site. Can you beat it?": ":site の :name で :score 点を取りました。超えられるかな？",
     "Share my best score": "自己ベストをシェア",
-    "You hold the top score!": "あなたがトップスコアです！"
+    "You hold the top score!": "あなたがトップスコアです！",
+    "Match any word instead": "いずれかの語に一致で探す"
 }
