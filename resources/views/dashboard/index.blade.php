@@ -4,10 +4,12 @@
     <h1>{{ __('Hi, :name', ['name' => auth()->user()->name]) }}</h1>
     <p class="sub">{{ __('Your scores and activity from every game on the portal, in one place.') }}</p>
 
+    @if(! empty($dashError))<div class="flash error" role="alert"><strong>Admin only: part of the dashboard failed and was skipped.</strong><br><code style="white-space:pre-wrap">{{ $dashError }}</code></div>@endif
     @if($daily)@include('games._daily', ['daily' => $daily])@endif
 
-    @php($isNew = $summary['games'] === 0 && $progress['explored'] === 0)
-    @if($isNew)
+    @php($isNew = $summary['games'] === 0 && ($progress['explored'] ?? 0) === 0)
+    @if(! $progress && ! $isNew)
+    @elseif($isNew)
         <h2 style="margin-top:.4rem">{{ __('Get started') }}</h2>
         <ol class="steps">
             <li><strong>{{ __('Pick a game') }}</strong>{!! __('Browse the :link or try one of the picks below.', ['link' => '<a href="'.e(route('games.index')).'">'.e(__('catalogue')).'</a>']) !!}</li>
