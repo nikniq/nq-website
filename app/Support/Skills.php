@@ -60,12 +60,16 @@ class Skills
         return self::GAMES[$slug] ?? [];
     }
 
-    public static function label(string $skill): string
+    public static function label(?string $skill): string
     {
+        if ($skill === null) {
+            return '';
+        }
+
         return __(self::ALL[$skill][1] ?? ucfirst($skill));
     }
 
-    public static function icon(string $skill): string
+    public static function icon(?string $skill): string
     {
         return self::ALL[$skill][0] ?? '•';
     }

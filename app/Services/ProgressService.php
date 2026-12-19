@@ -60,8 +60,9 @@ class ProgressService
         return $this->profiles[$user->id] = [
             'skills' => $skills,
             'plays' => $plays,
-            'ready' => $rows->count() >= 2,
-            'strongest' => $plays ? $sorted->keys()->last() : null,
+            // Needs real plays in at least two games with mapped skills, or strongest/weakest mean nothing.
+            'ready' => $plays > 0 && $rows->count() >= 2 && $sorted->max('score') > 0,
+            'strongest' => $plays && $sorted->max('score') > 0 ? $sorted->keys()->last() : null,
             'weakest' => $sorted->keys()->first(),
         ];
     }
