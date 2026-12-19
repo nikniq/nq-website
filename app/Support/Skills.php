@@ -52,6 +52,7 @@ class Skills
         'baccarat' => ['logic' => 1, 'focus' => 1],
         'poker' => ['logic' => 2, 'strategy' => 2, 'memory' => 1],
         'risk' => ['strategy' => 3, 'logic' => 2, 'focus' => 1],
+        'sudoku' => ['logic' => 3, 'focus' => 2, 'memory' => 1],
     ];
 
     /** @return array<string,int> */

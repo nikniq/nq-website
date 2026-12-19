@@ -52,6 +52,7 @@ class GamesSeeder extends Seeder
         'baccarat' => ['Baccarat', 'baccarat', 'Card', 'The elegant casino card game: bet on Player, Banker or Tie and see whose hand lands closest to nine.'],
         'poker' => ['Poker', 'poker', 'Card', 'Jacks or Better video poker: hold your best cards, draw the rest and chase a royal flush.'],
         'risk' => ['NQ Risk', 'risk', 'Strategy', 'A turn-based strategy game of territorial conquest: claim territory, manage your forces, make alliances and outthink your rivals.'],
+        'sudoku' => ['Sudoku', 'sudoku', 'Puzzle', 'The classic number puzzle: four difficulty levels, notes, hints and undo.'],
     ];
 
     /** Seeded in an earlier version but with no live site: disabled, not deleted, so any stats survive. */

@@ -33,4 +33,5 @@ return [
     'baccarat' => 'L\'élégant jeu de cartes de casino : misez sur le Joueur, la Banque ou l\'Égalité et voyez quelle main s\'approche le plus de neuf.',
     'poker' => 'Vidéo poker Jacks or Better : gardez vos meilleures cartes, tirez les autres et visez la quinte flush royale.',
     'risk' => 'Un jeu de stratégie au tour par tour de conquête territoriale : prenez des territoires, gérez vos forces, nouez des alliances et déjouez vos rivaux.',
+    'sudoku' => 'Le grand classique des puzzles de chiffres : quatre niveaux de difficulté, notes, indices et annulation.',
 ];

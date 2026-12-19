@@ -33,4 +33,5 @@ return [
     'baccarat' => 'El elegante juego de cartas de casino: apuesta por el Jugador, la Banca o el Empate y mira qué mano queda más cerca de nueve.',
     'poker' => 'Videopóquer Jacks or Better: guarda tus mejores cartas, cambia el resto y persigue la escalera real.',
     'risk' => 'Un juego de estrategia por turnos de conquista territorial: reclama territorios, gestiona tus fuerzas, forja alianzas y supera a tus rivales.',
+    'sudoku' => 'El clásico rompecabezas de números: cuatro niveles de dificultad, notas, pistas y deshacer.',
 ];

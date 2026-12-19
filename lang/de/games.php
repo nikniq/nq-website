@@ -33,4 +33,5 @@ return [
     'baccarat' => 'Das elegante Casino-Kartenspiel: Setze auf Spieler, Bank oder Unentschieden und sieh, welche Hand näher an neun liegt.',
     'poker' => 'Jacks-or-Better-Videopoker: Halte deine besten Karten, zieh den Rest neu und jage den Royal Flush.',
     'risk' => 'Ein rundenbasiertes Strategiespiel um Gebietseroberung: Gebiete erobern, Truppen verwalten, Bündnisse schließen und Rivalen ausmanövrieren.',
+    'sudoku' => 'Das klassische Zahlenrätsel: vier Schwierigkeitsstufen, Notizen, Tipps und Rückgängig.',
 ];

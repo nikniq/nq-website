@@ -33,4 +33,5 @@ return [
     'baccarat' => ['Setze auf die Hand, die deiner Meinung nach am nächsten an neun endet.', ['Die Kartenwerte werden addiert, nur die letzte Ziffer zählt: 7 + 8 ergibt 5.', 'Die Bank gewinnt etwas öfter als der Spieler; Unentschieden zahlt am meisten, kommt aber selten.']],
     'poker' => ['Bilde die beste Fünf-Karten-Hand: Ein Buben-Paar oder besser zahlt.', ['Halte jedes Paar und vier Karten zu einem Flush oder einer Straße.', 'Behalte zu einem Paar keine Beikarte; zieh lieber drei neue Karten.']],
     'risk' => ['Breite dich über die Weltkarte aus und überdaure deine Rivalen.', ['Verstärke Grenzen zu starken Nachbarn, bevor du anderswo angreifst.', 'Erobere wenn möglich ganze Regionen: Sie sind leichter zu halten und bringen jede Runde Bonus.']],
+    'sudoku' => ['Fülle das Gitter so, dass jede Zeile, Spalte und jedes 3×3-Feld die Ziffern 1 bis 9 genau einmal enthält.', ['Beginne mit fast vollen Zeilen, Spalten oder Feldern.', 'Schalte Notizen ein, um Kandidaten einzutragen, und nimm einen Tipp, wenn du feststeckst.']],
 ];

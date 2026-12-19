@@ -33,4 +33,5 @@ return [
     'baccarat' => ['Misez sur la main qui finira selon vous le plus près de neuf.', ['On additionne les cartes et seul le dernier chiffre compte : 7 + 8 donne 5.', 'La Banque gagne un peu plus souvent que le Joueur ; l\'Égalité paie le plus mais sort rarement.']],
     'poker' => ['Faites la meilleure main de cinq cartes : une paire de valets ou mieux paie.', ['Gardez toute paire, et quatre cartes vers une couleur ou une quinte.', 'Ne gardez pas de carte isolée avec une paire ; tirez trois nouvelles cartes.']],
     'risk' => ['Étendez-vous sur la carte du monde et survivez à vos rivaux.', ['Renforcez les frontières partagées avec des voisins puissants avant d’attaquer ailleurs.', 'Prenez des régions entières quand c’est possible : elles sont plus faciles à tenir et rapportent à chaque tour.']],
+    'sudoku' => ['Remplissez la grille pour que chaque ligne, colonne et carré 3×3 contienne une fois les chiffres de 1 à 9.', ['Commencez par les lignes, colonnes ou carrés presque pleins.', 'Activez les notes pour noter les candidats, et utilisez un indice si vous bloquez.']],
 ];
