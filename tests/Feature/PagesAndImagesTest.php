@@ -66,4 +66,16 @@ class PagesAndImagesTest extends TestCase
 
         $this->assertFalse($a->isNew());
     }
+
+    public function test_surprise_me_does_not_repeat_recent_picks(): void
+    {
+        foreach (range(1, 4) as $i) {
+            Game::factory()->create(['slug' => "g{$i}", 'url' => "https://g{$i}.nikniq.com"]);
+        }
+        $seen = [];
+        foreach (range(1, 3) as $_) {
+            $seen[] = $this->get('/games/random')->assertRedirect()->headers->get('Location');
+        }
+        $this->assertCount(3, array_unique($seen));
+    }
 }

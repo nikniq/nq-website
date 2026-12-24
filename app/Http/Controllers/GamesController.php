@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Game;
+use App\Models\GameEvent;
 use App\Models\PlayerToken;
 use App\Services\GameStatsService;
 use App\Services\ProgressService;
@@ -101,11 +102,30 @@ class GamesController extends Controller
     /** Send the player to the game. Records a `launch` activity for signed-in players. */
     public function random(Request $request): RedirectResponse
     {
-        $game = Game::enabled()->whereNotNull('url')
+        $pool = Game::enabled()->whereNotNull('url')
             ->when($request->boolean('dementia'), fn ($q) => $q->where('is_dementia', true))
-            ->inRandomOrder()->first();
+            ->pluck('id');
 
-        return $game ? redirect()->route('games.show', $game) : redirect()->route('games.index');
+        // Don't repeat the last few surprises, and for players prefer games not played this week.
+        $recent = collect($request->session()->get('surprise.recent', []));
+        $played = $request->user()
+            ? GameEvent::where('user_id', $request->user()->id)->where('occurred_at', '>=', now()->subWeek())->distinct()->pluck('game_id')
+            : collect();
+        $choices = $pool->diff($recent)->diff($played);
+        if ($choices->isEmpty()) {
+            $choices = $pool->diff($recent);
+        }
+        if ($choices->isEmpty()) {
+            $choices = $pool;
+        }
+
+        $game = $choices->isEmpty() ? null : Game::find($choices->random());
+        if (! $game) {
+            return redirect()->route('games.index');
+        }
+        $request->session()->put('surprise.recent', $recent->push($game->id)->take(-min(5, max(1, $pool->count() - 1)))->values()->all());
+
+        return redirect()->route('games.show', $game);
     }
 
     public function play(Request $request, Game $game): RedirectResponse
