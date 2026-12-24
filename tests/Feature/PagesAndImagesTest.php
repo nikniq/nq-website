@@ -26,7 +26,11 @@ class PagesAndImagesTest extends TestCase
 
         $this->assertSame('/images/games/chopper.webp', $withWebp->webpUrl());
         $this->assertNull($svgOnly->webpUrl());
-        $this->get('/')->assertSee('srcset="/images/games/chopper.webp"', false)->assertSee('fetchpriority="high"', false);
+        // Local images carry ?v=<mtime> so replaced pictures beat the year-long browser cache.
+        $v = filemtime(public_path('images/games/chopper.webp'));
+        $this->get('/')->assertSee('srcset="/images/games/chopper.webp?v='.$v.'"', false)->assertSee('fetchpriority="high"', false);
+        $this->assertSame('https://cdn.example/x.jpg', Game::versioned('https://cdn.example/x.jpg'));
+        $this->assertSame('/images/games/missing.jpg', Game::versioned('/images/games/missing.jpg'));
     }
 
     public function test_new_game_page_invites_the_first_player_instead_of_showing_zeros(): void

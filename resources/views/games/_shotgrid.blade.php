@@ -1,5 +1,5 @@
 {{-- Screenshot grid: first picture large, the rest as tiles; click opens the lightbox. $game, optional $eager, $max. --}}
-@php($shots = array_slice(($even ?? false) ? $game->screenshotUrls() : $game->galleryUrls(), 0, $max ?? 12))
+@php($shots = array_map(fn ($u) => \App\Models\Game::versioned($u), array_slice(($even ?? false) ? $game->screenshotUrls() : $game->galleryUrls(), 0, $max ?? 12)))
 <div class="shot-grid {{ ($even ?? false) ? 'even' : 'shots-'.min(count($shots), 5) }}" aria-label="{{ __(':name screenshots', ['name' => $game->name]) }}" role="group">
     @foreach($shots as $i => $src)
         <button type="button" class="shot-tile" data-zoom="{{ $src }}" aria-label="{{ __('View larger') }}">

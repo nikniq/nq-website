@@ -196,6 +196,21 @@ class Game extends Model
         return array_values(array_unique(array_filter(array_merge([$this->webpUrl() ?? $this->thumbnailUrl()], $this->screenshotUrls()))));
     }
 
+    /**
+     * A local image URL with ?v=<modified time>, so a replaced picture reaches
+     * returning visitors despite the year-long browser cache. Remote URLs and
+     * missing files are returned unchanged.
+     */
+    public static function versioned(?string $url): ?string
+    {
+        if (! $url || ! str_starts_with($url, '/') || str_starts_with($url, '//') || str_contains($url, '?')) {
+            return $url;
+        }
+        $mtime = @filemtime(public_path(ltrim($url, '/')));
+
+        return $mtime ? $url.'?v='.$mtime : $url;
+    }
+
     public function thumbnailUrl(): ?string
     {
         if (! $this->thumbnail) {

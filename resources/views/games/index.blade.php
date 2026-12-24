@@ -78,7 +78,7 @@
         <section class="showcase" aria-roledescription="carousel" aria-label="{{ __('Featured games') }}" data-showcase>
             <div class="sc-track" tabindex="0">
                 @foreach($showcase as $i => $g)
-                    @php($img = $g->webpUrl() ?? $g->thumbnailUrl())
+                    @php($img = \App\Models\Game::versioned($g->webpUrl() ?? $g->thumbnailUrl()))
                     <article class="sc-slide" aria-roledescription="slide" aria-label="{{ $i + 1 }} / {{ $showcase->count() }}: {{ $g->name }}">
                         <img class="sc-bg" src="{{ $img }}" alt="" @if($i === 0) fetchpriority="high" @else loading="lazy" @endif decoding="async">
                         <div class="sc-copy">
