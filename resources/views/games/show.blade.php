@@ -26,6 +26,7 @@
         <div class="game-info">
             <h1>{{ $game->name }}</h1>
             <div class="row">
+                @if($game->isNew())<span class="badge new">✦ {{ __('New') }}</span>@endif
                 @if($game->is_featured)<span class="badge">{{ __('Featured') }}</span>@endif
                 @if($game->genre)<a class="badge muted" href="{{ route('games.index', ['genre' => $game->genre]) }}">{{ \App\Models\Game::genreLabel($game->genre) }}</a>@endif
                 @if($game->is_dementia)<a class="badge calm" href="{{ route('games.index', ['dementia' => 1]) }}">☺ {{ __('Dementia-friendly') }}</a>@endif

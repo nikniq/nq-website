@@ -211,6 +211,24 @@ class Game extends Model
         return $mtime ? $url.'?v='.$mtime : $url;
     }
 
+    /**
+     * Added in the last 30 days, and not part of the first catalogue import
+     * (on a fresh install every game is created at once and none is "new").
+     */
+    public function isNew(): bool
+    {
+        if (! $this->created_at || $this->created_at->lt(now()->subDays(30))) {
+            return false;
+        }
+        // Looked up once per request (the container is fresh for each request and test).
+        if (! app()->bound('games.first_created_at')) {
+            app()->instance('games.first_created_at', static::min('created_at') ?? '');
+        }
+        $firstAt = app('games.first_created_at');
+
+        return $firstAt !== '' && $this->created_at->gt(\Illuminate\Support\Carbon::parse($firstAt)->addDay());
+    }
+
     public function thumbnailUrl(): ?string
     {
         if (! $this->thumbnail) {

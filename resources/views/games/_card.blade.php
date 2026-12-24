@@ -7,6 +7,7 @@
             <span class="thumb-fallback">🎮</span>
         @endif
         <span class="pills">
+            @if($game->isNew())<span class="pill-tag new">✦ {{ __('New') }}</span>@endif
             @if($game->is_featured)<span class="pill-tag hot">★ {{ __('Featured') }}</span>@endif
             @if($game->is_dementia)<span class="pill-tag calm" title="{{ __('Calm pace, simple rules, no time pressure') }}">☺ {{ __('Calm') }}</span>@endif
         </span>

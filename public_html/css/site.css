@@ -1076,3 +1076,4 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline:3px 
 /* Hall of fame champion cards keep their winner line and leaderboard link on phones. */
 .card.champ .body p { display:block !important; margin:0; font-size:.9rem; overflow-wrap:anywhere; }
 .card.champ .actions .ghost { display:inline-flex !important; width:100%; justify-content:center; }
+.pill-tag.new, .badge.new { background:#7c3aed; color:#fff; }

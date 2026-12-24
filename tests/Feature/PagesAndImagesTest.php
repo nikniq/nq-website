@@ -45,4 +45,24 @@ class PagesAndImagesTest extends TestCase
         Game::factory()->create(['slug' => 'ownlogin', 'url' => 'https://ownlogin.nikniq.com']);
         $this->get('/games/ownlogin')->assertSee('Opens ownlogin.nikniq.com.')->assertDontSee('Your scores are saved')->assertDontSee('Top players');
     }
+
+    public function test_only_games_added_after_the_first_catalogue_are_marked_new(): void
+    {
+        $stale = Game::factory()->create(['slug' => 'stale-one', 'created_at' => now()->subDays(45)]);
+        $older = Game::factory()->create(['slug' => 'older-one', 'created_at' => now()->subDays(10)]);
+        $fresh = Game::factory()->create(['slug' => 'fresh-one', 'created_at' => now()->subDays(2)]);
+
+        $this->assertFalse($stale->isNew()); // first import, and past 30 days
+        $this->assertTrue($older->isNew());
+        $this->assertTrue($fresh->isNew());
+        $this->get('/games/fresh-one')->assertSee('✦ New');
+    }
+
+    public function test_a_fresh_install_marks_no_game_new(): void
+    {
+        $a = Game::factory()->create(['slug' => 'one', 'created_at' => now()]);
+        Game::factory()->create(['slug' => 'two', 'created_at' => now()]);
+
+        $this->assertFalse($a->isNew());
+    }
 }
