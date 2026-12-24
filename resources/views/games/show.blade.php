@@ -1,5 +1,5 @@
 @extends('layouts.app')
-@section('title', $game->name)
+@section('title', __(':name: play free online', ['name' => $game->name]))
 @section('description', \Illuminate\Support\Str::limit($game->localDescription() ?: __('Play :name free in your browser on :site.', ['name' => $game->name, 'site' => config('portal.name')]), 155))
 @section('og_type', 'video.other')
 @if($game->thumbnailUrl())@section('image', url($game->thumbnailUrl()))@endif
