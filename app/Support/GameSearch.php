@@ -15,7 +15,7 @@ use Illuminate\Support\Str;
  *   -memory             exclude games matching a word
  *   genre:puzzle        genre contains (English or translated name)
  *   name:pac            name contains
- *   is:featured / is:calm (dementia-friendly) / is:favourite
+ *   is:featured / is:calm (dementia-friendly) / is:new / is:favourite
  *
  * Matching ignores case and accents; a word that matches nothing exactly may
  * match a game-name word within one or two typos. Results are ranked: name
@@ -133,6 +133,7 @@ class GameSearch
             'is' => match ($v) {
                 'featured' => $g->is_featured ? 1 : 0,
                 'calm', 'dementia', 'dementia-friendly' => $g->is_dementia ? 1 : 0,
+                'new' => $g->isNew() ? 1 : 0,
                 'favourite', 'favorite', 'fav' => in_array($g->id, $favouriteIds, true) ? 1 : 0,
                 default => 0,
             },

@@ -53,7 +53,7 @@
                             <li><code>"power pellets"</code> {{ __('exact phrase') }}</li>
                             <li><code>-memory</code> {{ __('leave out games that mention a word') }}</li>
                             <li><code>genre:puzzle</code> {{ __('only one genre') }}</li>
-                            <li><code>is:calm</code> {{ __('dementia-friendly games') }} · <code>is:featured</code> · <code>is:favourite</code></li>
+                            <li><code>is:calm</code> {{ __('dementia-friendly games') }} · <code>is:featured</code> · <code>is:new</code> · <code>is:favourite</code></li>
                         </ul>
                         <p class="muted">{{ __('Small typos are forgiven, so "tetrs" still finds Tetris.') }}</p>
                     </div>

@@ -56,6 +56,7 @@ class PagesAndImagesTest extends TestCase
         $this->assertTrue($older->isNew());
         $this->assertTrue($fresh->isNew());
         $this->get('/games/fresh-one')->assertSee('✦ New');
+        $this->get('/?q=is:new')->assertSee('fresh-one')->assertDontSee('/games/stale-one"', false);
     }
 
     public function test_a_fresh_install_marks_no_game_new(): void
